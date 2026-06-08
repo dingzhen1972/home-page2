@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>极有家 JIYOUJIA HOME</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,"PingFang SC","Helvetica Neue","Noto Sans SC",sans-serif;
+  color:#fff;background:#0d0d0d;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== Hero ===== */
+.hero{
+  background:#F2EA4B;
+  color:#111;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:100px 12% 100px 12%;
+  position:relative;
+  overflow:hidden;
+  border-bottom-right-radius:40px;
+}
+.hero-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;max-width:1100px;margin:0 auto;
+}
+.hero-content{flex:1;max-width:440px;z-index:2}
+.hero-brand{
+  font-size:44px;font-weight:800;letter-spacing:12px;line-height:1.3;
+  padding-left:12px;
+}
+.hero-brand-en{
+  font-size:18px;font-weight:700;letter-spacing:2px;margin-top:0;
+  color:#111;
+}
+.hero-tagline{
+  font-size:22px;font-weight:700;margin-top:44px;
+  letter-spacing:1px;
+}
+.hero-desc{
+  font-size:11px;color:#555;margin-top:12px;line-height:1.8;
+  max-width:300px;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:28px;padding:8px 18px;
+  background:#111;color:#fff;border:none;border-radius:20px;
+  font-size:12px;font-weight:500;cursor:pointer;
+  transition:transform 0.3s ease,box-shadow 0.3s ease;
+}
+.hero-cta:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,0.15)}
+.hero-cta .arrow{transition:transform 0.3s ease;font-size:12px}
+.hero-cta:hover .arrow{transform:translateX(3px)}
+
+.hero-image-wrap{
+  flex:0 0 auto;
+  width:340px;height:380px;
+  border-radius:16px;
+  overflow:hidden;
+  background:#e8e2d0;
+  box-shadow:0 20px 50px rgba(0,0,0,0.1);
+}
+.hero-image-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+}
+
+/* ===== Exhibition ===== */
+.exhibition{
+  padding:80px 12% 60px;
+  background:#0d0d0d;
+}
+.section-label{
+  font-size:13px;font-weight:500;letter-spacing:1px;
+  color:#fff;margin-bottom:36px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-label::before{
+  content:'';width:6px;height:6px;background:#F2EA4B;border-radius:50%;
+  flex-shrink:0;
+}
+.exhibition-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:14px;
+  max-width:1100px;margin:0 auto;
+}
+.product-card{
+  border-radius:14px;overflow:hidden;position:relative;
+  background:#1a1a1a;
+  cursor:pointer;
+}
+.product-card .card-bg{
+  position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+  transition:transform 0.6s ease;
+}
+.product-card:hover .card-bg{transform:scale(1.02)}
+.product-card.large{grid-row:1/3}
+.product-card.small{min-height:180px}
+
+/* Card info bar - solid dark panel at bottom */
+.card-info-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(20,20,20,0.85);
+  backdrop-filter:blur(8px);
+  padding:14px 16px;
+  z-index:2;
+}
+.card-info-bar .info-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:4px;
+}
+.card-info-bar h3{font-size:13px;font-weight:600;color:#fff}
+.card-info-bar .tag{
+  display:inline-block;padding:2px 8px;
+  background:#F2EA4B;color:#111;border-radius:8px;
+  font-size:8px;font-weight:700;letter-spacing:0.3px;
+}
+.card-info-bar .designer{font-size:10px;color:rgba(255,255,255,0.5);margin-bottom:4px}
+.card-info-bar .meta-row{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:9px;color:rgba(255,255,255,0.4);
+}
+
+.quote-card{
+  background:#F2EA4B;color:#111;
+  padding:24px 20px;border-radius:14px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.quote-card .quote-mark{
+  font-size:24px;font-weight:800;opacity:0.2;margin-bottom:4px;
+  font-family:Georgia,serif;line-height:1;
+}
+.quote-card p{
+  font-size:11px;font-weight:700;line-height:1.6;
+  letter-spacing:0.2px;
+}
+
+/* ===== Atelier ===== */
+.atelier{
+  padding:80px 12%;
+  background:#161616;
+}
+.atelier-inner{
+  display:flex;gap:60px;align-items:flex-start;
+  max-width:1100px;margin:0 auto;
+}
+.atelier-form{flex:0 0 340px}
+.atelier-form h2{
+  font-size:18px;font-weight:700;margin-bottom:10px;
+  letter-spacing:0.5px;
+}
+.atelier-form .subtitle{
+  font-size:11px;color:#666;margin-bottom:28px;line-height:1.7;
+}
+.form-group{margin-bottom:10px}
+.form-group input,.form-group select{
+  width:100%;padding:12px 14px;
+  background:#1e1e1e;border:1px solid #2a2a2a;border-radius:8px;
+  color:#fff;font-size:12px;
+  outline:none;transition:border-color 0.3s;
+  font-family:inherit;
+}
+.form-group input:focus,.form-group select:focus{border-color:#F2EA4B}
+.form-group input::placeholder{color:#444}
+.form-group select{
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  cursor:pointer;
+}
+.form-group select option{background:#1e1e1e;color:#fff}
+.submit-btn{
+  width:100%;padding:12px;
+  background:#F2EA4B;color:#111;border:none;border-radius:20px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  transition:transform 0.3s ease,box-shadow 0.3s ease;
+  margin-top:8px;
+  font-family:inherit;
+}
+.submit-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(242,234,75,0.2)}
+.submit-btn .arrow{transition:transform 0.3s}
+.submit-btn:hover .arrow{transform:translateX(3px)}
+
+.atelier-visual{
+  flex:1;
+  font-size:clamp(36px,5vw,64px);
+  font-weight:900;
+  color:#222;
+  line-height:1.1;
+  letter-spacing:-1px;
+  padding-top:40px;
+}
+
+/* ===== Footer ===== */
+.footer{
+  padding:16px 12%;
+  background:#0d0d0d;
+  border-top:1px solid #1a1a1a;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:10px;color:#444;
+}
+.footer-social{display:flex;gap:10px}
+.footer-social span{
+  cursor:pointer;transition:all 0.3s;
+  width:18px;height:18px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid #333;border-radius:50%;
+  font-size:9px;color:#555;
+}
+.footer-social span:hover{color:#F2EA4B;border-color:#F2EA4B}
+
+/* ===== Scroll Animations ===== */
+.fade-up{
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s cubic-bezier(.25,.46,.45,.94);
+}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up.d1{transition-delay:0.08s}
+.fade-up.d2{transition-delay:0.16s}
+.fade-up.d3{transition-delay:0.24s}
+.fade-up.d4{transition-delay:0.32s}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+  .hero{padding:60px 6%;border-bottom-right-radius:28px}
+  .hero-inner{flex-direction:column;text-align:center}
+  .hero-content{max-width:100%}
+  .hero-brand{padding-left:0}
+  .hero-desc{margin:12px auto 0}
+  .hero-image-wrap{width:260px;height:300px;margin-top:36px}
+  .exhibition{padding:50px 6%}
+  .exhibition-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .product-card.large{grid-row:auto;min-height:280px}
+  .atelier{padding:50px 6%}
+  .atelier-inner{flex-direction:column;gap:36px}
+  .atelier-form{flex:none;width:100%}
+  .atelier-visual{padding-top:0;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-brand fade-up">极有家</div>
+      <div class="hero-brand-en fade-up d1">JIYOUJIA HOME</div>
+      <div class="hero-tagline fade-up d2">先锋设计家具</div>
+      <p class="hero-desc fade-up d3">极有家具设计系列，将家具视作空间中的动态艺术品，打破实用与审美的绝对边界。</p>
+      <button class="hero-cta fade-up d4" onclick="document.querySelector('.exhibition').scrollIntoView({behavior:'smooth'})">
+        探索展厅 <span class="arrow">→</span>
+      </button>
+    </div>
+    <div class="hero-image-wrap fade-up d2">
+      <img src="images/chair.png" alt="Yellow Chair">
+    </div>
+  </div>
+</section>
+
+<!-- Exhibition -->
+<section class="exhibition">
+  <div class="section-label fade-up">THE EXHIBITION / 动态展厅</div>
+  <div class="exhibition-grid">
+    <div class="product-card large fade-up">
+      <img class="card-bg" src="images/table.png" alt="Fluidic Metal Table">
+      <div class="card-info-bar">
+        <div class="info-top">
+          <h3>Fluidic Metal Table</h3>
+          <span class="tag">LIMITED EDITION</span>
+        </div>
+        <div class="designer">Studio Fluidic</div>
+        <div class="meta-row">
+          <span>阳极氧化铝 & 波纹玻璃</span>
+          <span>No. 042 / 100</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card small fade-up d1">
+      <img class="card-bg" src="images/sofa.png" alt="Cloud Boucle Sofa">
+      <div class="card-info-bar">
+        <h3>Cloud Boucle Sofa</h3>
+        <div class="meta-row" style="margin-top:4px">
+          <span>3D 飞织面料 & 乳胶棉</span>
+          <span>No. 018 / 050</span>
+        </div>
+      </div>
+    </div>
+    <div class="quote-card fade-up d2">
+      <div class="quote-mark">&ldquo;</div>
+      <p>&ldquo;DESIGN IS NOT JUST WHAT IT LOOKS LIKE AND FEELS LIKE. DESIGN IS HOW IT WORKS.&rdquo;</p>
+    </div>
+  </div>
+</section>
+
+<!-- Atelier -->
+<section class="atelier">
+  <div class="atelier-inner">
+    <div class="atelier-form">
+      <h2 class="fade-up">THE ATELIER / 预约定制</h2>
+      <p class="subtitle fade-up d1">留下您的联系方式，我们的艺术顾问将与您一对一沟通空间定制方案。</p>
+      <div class="form-group fade-up d1">
+        <input type="text" placeholder="您的姓名">
+      </div>
+      <div class="form-group fade-up d2">
+        <input type="text" placeholder="手机号码 / 邮箱">
+      </div>
+      <div class="form-group fade-up d2">
+        <select>
+          <option value="">您最感兴趣</option>
+          <option>Fluidic Metal Table</option>
+          <option>Cloud Boucle Sofa</option>
+          <option>全屋定制方案</option>
+        </select>
+      </div>
+      <button class="submit-btn fade-up d3">立即预约 <span class="arrow">→</span></button>
+    </div>
+    <div class="atelier-visual fade-up d2">
+      CRAFTING<br>THE FUTURE<br>OF LIVING.
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <span>&copy; 2026 JIYOUJIA. All rights reserved.</span>
+  <div class="footer-social">
+    <span>&#x5FAE;</span>
+    <span>&#x535A;</span>
+    <span>&#x7EA2;</span>
+  </div>
+</footer>
+
+<script>
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(function(el) {
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
