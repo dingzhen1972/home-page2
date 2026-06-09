@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 天气仪表板 - Weather Dashboard</title>
+    <link rel="stylesheet" href="weather-dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 背景动画 -->
+        <div class="background-animation"></div>
+        
+        <!-- 主容器 -->
+        <div class="weather-container">
+            <!-- 搜索栏 -->
+            <div class="search-section">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    class="search-input" 
+                    placeholder="🔍 输入城市名称 / Enter city name..."
+                    aria-label="Search city"
+                >
+                <button id="searchBtn" class="search-btn">搜索</button>
+                <button id="locationBtn" class="location-btn" title="获取当前位置">📍</button>
+            </div>
+
+            <!-- 当前天气卡片 -->
+            <div class="current-weather-card" id="currentWeather">
+                <div class="weather-header">
+                    <div class="city-info">
+                        <h1 id="cityName">加载中...</h1>
+                        <p id="lastUpdate" class="update-time">更新中...</p>
+                    </div>
+                    <div class="temp-unit-toggle">
+                        <button id="celsiusBtn" class="unit-btn active">°C</button>
+                        <button id="fahrenheitBtn" class="unit-btn">°F</button>
+                    </div>
+                </div>
+
+                <div class="weather-main">
+                    <div class="temperature-section">
+                        <img id="weatherIcon" class="weather-icon" src="" alt="Weather icon">
+                        <div class="temp-display">
+                            <div id="currentTemp" class="current-temp">--</div>
+                            <div id="weatherDescription" class="weather-desc">加载中...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">体感温度</span>
+                        <span id="feelsLike" class="detail-value">--°C</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">湿度</span>
+                        <span id="humidity" class="detail-value">--%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">风速</span>
+                        <span id="windSpeed" class="detail-value">-- m/s</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">气压</span>
+                        <span id="pressure" class="detail-value">-- hPa</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">能见度</span>
+                        <span id="visibility" class="detail-value">-- km</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">紫外线指数</span>
+                        <span id="uvIndex" class="detail-value">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5日预报 -->
+            <div class="forecast-section">
+                <h2 class="section-title">📅 5日预报</h2>
+                <div class="forecast-container" id="forecastContainer">
+                    <!-- 动态生成的预报卡片 -->
+                </div>
+            </div>
+
+            <!-- 小时预报 -->
+            <div class="hourly-section">
+                <h2 class="section-title">⏰ 小时预报</h2>
+                <div class="hourly-container" id="hourlyContainer">
+                    <!-- 动态生成的小时预报 -->
+                </div>
+            </div>
+
+            <!-- 天气警报 -->
+            <div id="alertsContainer" class="alerts-section" style="display: none;">
+                <h2 class="section-title">⚠️ 天气警报</h2>
+                <div id="alertsList" class="alerts-list"></div>
+            </div>
+
+            <!-- 城市快捷选择 -->
+            <div class="favorites-section">
+                <h2 class="section-title">⭐ 常用城市</h2>
+                <div class="favorites-container">
+                    <button class="favorite-btn" data-city="Beijing">北京</button>
+                    <button class="favorite-btn" data-city="Shanghai">上海</button>
+                    <button class="favorite-btn" data-city="Guangzhou">广州</button>
+                    <button class="favorite-btn" data-city="Chengdu">成都</button>
+                    <button class="favorite-btn" data-city="Xi'an">西安</button>
+                    <button class="favorite-btn" data-city="Hangzhou">杭州</button>
+                    <button class="favorite-btn" data-city="London">伦敦</button>
+                    <button class="favorite-btn" data-city="New York">纽约</button>
+                    <button class="favorite-btn" data-city="Tokyo">东京</button>
+                    <button class="favorite-btn" data-city="Sydney">悉尼</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载动画 -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>加载中...</p>
+    </div>
+
+    <!-- 错误提示 -->
+    <div id="errorNotification" class="error-notification" style="display: none;"></div>
+
+    <script src="weather-dashboard.js"></script>
+</body>
+</html>
